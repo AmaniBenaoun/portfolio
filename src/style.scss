@@ -1,0 +1,449 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+#experience {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+
+  #experience-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* -------------------------- Modals (modern card) -------------------------- */
+// Soft pastels that match the room
+$card-bg: rgba(255, 255, 255, 0.88);
+$text: #4a4150;
+$text-soft: #7a6f80;
+$accent: #b07cc6; // lilac
+$accent-soft: #f3e4f1; // pale pink-lilac
+
+$font-title: 'Outfit', system-ui, sans-serif;
+$font-body: 'DM Sans', system-ui, sans-serif;
+
+// Light blur over the room behind an open modal
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  background-color: rgba(70, 50, 80, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+// The card
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  // centering (-50%, -50%) is set from main.js with gsap, so the open/close
+  // scale animation doesn't overwrite it
+  width: 90%;
+  max-width: 620px;
+  max-height: 85vh;
+  padding: 36px 40px 32px;
+  z-index: 10;
+  display: none; // shown from main.js
+  color: $text;
+  font-family: $font-body;
+  background: $card-bg;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px rgba(80, 50, 90, 0.18),
+    0 4px 12px rgba(80, 50, 90, 0.08);
+
+  @media (max-width: 768px) {
+    padding: 28px 22px 24px;
+    border-radius: 20px;
+  }
+}
+
+.modal-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(85vh - 68px);
+}
+
+.modal-title {
+  font-family: $font-title;
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  color: $text;
+
+  // Short pastel accent line under the title
+  &::after {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, $accent, #f2a9c9);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.6rem;
+  }
+}
+
+// Scrolls if the text is long
+.modal-content {
+  width: 100%;
+  overflow-y: auto;
+  padding-right: 10px; // space between the text and the scrollbar
+
+  // Slim lilac scrollbar (Chrome, Edge, Firefox)
+  scrollbar-width: thin;
+  scrollbar-color: rgba($accent, 0.55) transparent;
+
+  // Same look for Safari
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba($accent, 0.55);
+    border-radius: 999px;
+  }
+}
+
+.modal-paragraph-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: $text-soft;
+  margin-bottom: 14px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.97rem;
+  }
+}
+
+// About Me: big friendly greeting
+.about-greeting {
+  font-family: $font-title;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: $text;
+  margin-bottom: 6px;
+}
+
+// About Me: the cat you can pet
+.pet-cat {
+  position: relative; // the floating hearts are placed inside this
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0 22px;
+}
+
+.pet-cat-button {
+  display: flex;
+  padding: 14px;
+  border: none;
+  border-radius: 50%;
+  background: $accent-soft;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba($accent, 0.25);
+  }
+}
+
+.pet-cat-image {
+  width: 96px; // cat size
+  height: 96px;
+}
+
+.pet-cat-caption {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: $text-soft;
+}
+
+// A heart that floats up when the cat is petted
+.pet-heart {
+  position: absolute;
+  top: 20px;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+
+// An emoji picture sitting in a line of text (e.g. the waving hand)
+.inline-emoji {
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.25em;
+}
+
+// Small heading for a group (e.g. "Languages", "Tools")
+.modal-subtitle {
+  font-family: $font-title;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: $text;
+  margin: 22px 0 10px;
+}
+
+// Skills shown as soft pill-shaped tags
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+
+  li {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    color: $text;
+    background: $accent-soft;
+    border: 1px solid rgba($accent, 0.25);
+  }
+}
+
+// About Me modal: wider than the others (more text to read)
+.modal.about {
+  max-width: 840px;
+}
+
+// Mug modal: small, centered card with an image above the text
+.modal.mug {
+  max-width: 420px;
+}
+
+.mug-wrapper {
+  align-items: center;
+  text-align: center;
+
+  .modal-title {
+    font-size: 1.7rem;
+    line-height: 1.3;
+    padding: 0 28px; // keep clear of the close button
+
+    &::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.mug-image {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+// Round close button in the top-right corner
+.modal-exit-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  font-size: 0.95rem;
+  color: $text-soft;
+  border: none;
+  border-radius: 50%;
+  background: $accent-soft;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover {
+    background: $accent;
+    color: #fff;
+    transform: rotate(90deg);
+  }
+}
+
+/* -------------------------- Sound toggle button -------------------------- */
+.sound-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2; // above the room, below the modal overlay
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  color: $text-soft;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: $card-bg;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(80, 50, 90, 0.15);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover {
+    color: $accent;
+    transform: scale(1.08);
+  }
+
+  // Show waves when sound is on, a cross when it's off
+  .sound-on-icon {
+    display: none;
+  }
+  &.is-on {
+    color: $accent;
+    .sound-on-icon {
+      display: inline;
+    }
+    .sound-off-icon {
+      display: none;
+    }
+  }
+}
+
+/* -------------------------- Welcome screen -------------------------- */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20; // above everything, including the sound button
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  // Soft pastel backdrop over the (blurred) room
+  background: linear-gradient(135deg, rgba(234, 215, 239, 0.75), rgba(242, 169, 201, 0.45));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 44px 40px 40px;
+  text-align: center;
+  background: $card-bg;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px rgba(80, 50, 90, 0.18),
+    0 4px 12px rgba(80, 50, 90, 0.08);
+
+  @media (max-width: 768px) {
+    padding: 34px 24px 30px;
+  }
+}
+
+.welcome-title {
+  font-family: $font-title;
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: $text;
+
+  // Same pastel accent line as the modals, centered
+  &::after {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, $accent, #f2a9c9);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+  }
+}
+
+.welcome-button {
+  margin-top: 28px;
+  padding: 12px 36px;
+  font-family: $font-title;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $accent, #e79bc0);
+  box-shadow: 0 8px 20px rgba(176, 124, 198, 0.35);
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.06);
+    box-shadow: 0 10px 26px rgba(176, 124, 198, 0.45);
+  }
+
+  // While the room is still loading
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}

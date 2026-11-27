@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>portfolio</title>
+    <!-- Fonts for the modals -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Outfit:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="experience">
+      <canvas id="experience-canvas" class="experience-canvas"></canvas>
+    </div>
+
+    <!-- Dark blurred background behind an open modal (click it to close) -->
+    <div class="overlay"></div>
+
+    <!-- About Me modal: opens when the About_Me object is clicked -->
+    <div class="modal about">
+      <button class="modal-exit-button" aria-label="Close">✕</button>
+      <div class="modal-wrapper">
+        <h1 class="modal-title">About Me</h1>
+        <div class="modal-content">
+          <!-- Greeting + a cat to pet (click it! the petting code is in main.js) -->
+          <p class="about-greeting">
+            Hello, you lovely person!
+            <img class="inline-emoji" src="/images/emoji/wave.png" alt="👋" />
+          </p>
+          <p class="modal-paragraph-text">
+            I'm so glad you found your way here. Here's a cat to pet:
+          </p>
+          <!-- Emojis in public/images/emoji/: Microsoft Fluent Emoji 3D (MIT license),
+               flags from Google Noto Emoji (free to use) -->
+          <div class="pet-cat">
+            <button class="pet-cat-button" aria-label="Pet the cat">
+              <img class="pet-cat-image" src="/images/emoji/cat.png" alt="" />
+            </button>
+            <p class="pet-cat-caption">(go on, click it)</p>
+          </div>
+
+          <!-- Replace this text with your own description -->
+          <p class="modal-paragraph-text">
+            My name is Amani Benaoun. I'm a DevOps engineer from Tunisia
+            <img class="inline-emoji" src="/images/emoji/flag_tunisia.png" alt="🇹🇳" />
+            currently living in Berlin
+            <img class="inline-emoji" src="/images/emoji/flag_germany.png" alt="🇩🇪" /> with 6+ years of experience building, 
+            automating and looking after the systems that keep things running behind the scenes.
+          </p>
+          <p class="modal-paragraph-text">
+            I've always loved solving puzzles and reading thrillers with a twist that leaves me questioning my existence
+            <img class="inline-emoji" src="/images/emoji/shocked.png" alt="😲" />.
+            I think that's why I love working in IT. If you really think about it, IT is just one big puzzle waiting to be solved: something breaks, 
+            and you go searching for clues in the logs and dashboards to figure out what went wrong and how to fix it.
+          </p>
+          <p class="modal-paragraph-text">
+            And cybersecurity? Well, it's a bit like the crime novels I love, except this time I get to think like the "bad guy" to find the weak spots before anyone else does, then close them.
+           Whenever I learn something new, I try to bring it straight into my work and make the systems I look after a little safer each day.
+          </p>
+          <p class="modal-paragraph-text">
+            When I'm not at work? You'll most likely find me curled up with a book and a cup of tea, ideally while it's cold and rainy outside. 
+            (Yes, that's why it's raining here. I hope you don't mind getting wet
+            <img class="inline-emoji" src="/images/emoji/umbrella.png" alt="☂️" />
+            <img class="inline-emoji" src="/images/emoji/rain_cloud.png" alt="🌧️" />)
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills modal: opens when the Skills object is clicked -->
+    <div class="modal skills">
+      <button class="modal-exit-button" aria-label="Close">✕</button>
+      <div class="modal-wrapper">
+        <h1 class="modal-title">Skills</h1>
+        <div class="modal-content">
+          <!-- Replace with your own intro, groups and skills.
+               Each group = a small heading + a list of tags. -->
+          <p class="modal-paragraph-text">
+            A short line about the tools and skills you work with.
+          </p>
+
+          <h2 class="modal-subtitle">Languages</h2>
+          <ul class="skill-tags">
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>CSS / SCSS</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Tools</h2>
+          <ul class="skill-tags">
+            <li>Three.js</li>
+            <li>Blender</li>
+            <li>Vite</li>
+            <li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Mug modal: opens when the Mug object is clicked -->
+    <div class="modal mug">
+      <button class="modal-exit-button" aria-label="Close">✕</button>
+      <div class="modal-wrapper mug-wrapper">
+        <!-- Image for the Mug card (600px wide) -->
+        <img
+          class="mug-image"
+          src="/images/out_of_tea.png"
+          alt="A sad cartoon cat"
+          onerror="this.style.display='none'"
+        />
+        <h1 class="modal-title">Oh nooo I'm out of tea!</h1>
+      </div>
+    </div>
+
+    <!-- Welcome screen: covers the room until the visitor clicks Enter! -->
+    <div class="welcome-screen">
+      <div class="welcome-card">
+        <h1 class="welcome-title">Welcome to my little corner on the internet</h1>
+        <!-- Starts disabled with "Loading…"; main.js enables it once the room has loaded -->
+        <button class="welcome-button" disabled>Loading…</button>
+      </div>
+    </div>
+
+    <!-- Sound on/off button (top-right corner) -->
+    <button class="sound-toggle" aria-label="Turn sound off" aria-pressed="true">
+      <!-- speaker icon -->
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" />
+        <!-- sound waves (shown when on) -->
+        <path class="sound-on-icon" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+        <!-- cross (shown when off) -->
+        <path class="sound-off-icon" d="m16 9 5 6M21 9l-5 6" />
+      </svg>
+    </button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
