@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>portfolio</title>
     <!-- Fonts for the modals -->
@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Outfit:wght@500;600&display=swap"
       rel="stylesheet"
     />
+    <!-- Styles are linked here so the browser applies them before showing the page. -->
+    <link rel="stylesheet" href="/src/style.scss" />
   </head>
   <body>
-    <div id="app"></div>
-
     <div id="experience">
       <canvas id="experience-canvas" class="experience-canvas"></canvas>
     </div>
@@ -81,25 +81,89 @@
       <div class="modal-wrapper">
         <h1 class="modal-title">Skills</h1>
         <div class="modal-content">
-          <!-- Replace with your own intro, groups and skills.
-               Each group = a small heading + a list of tags. -->
+          <!-- Each group = a small heading + a list of tags.
+               Logos are in public/images/skills/ -->
           <p class="modal-paragraph-text">
-            A short line about the tools and skills you work with.
+            Every puzzle needs the right tools. Here are the ones I've picked up over the years, at work and in my own projects.
           </p>
 
-          <h2 class="modal-subtitle">Languages</h2>
+          <h2 class="modal-subtitle">Cloud</h2>
           <ul class="skill-tags">
-            <li>JavaScript</li>
-            <li>HTML</li>
-            <li>CSS / SCSS</li>
+            <li><img class="skill-icon" src="/images/skills/googlecloud.svg" alt="" />Google Cloud (GCP)</li>
+            <li><img class="skill-icon" src="/images/skills/azure.svg" alt="" />Microsoft Azure</li>
           </ul>
 
-          <h2 class="modal-subtitle">Tools</h2>
+          <h2 class="modal-subtitle">Infrastructure as Code</h2>
           <ul class="skill-tags">
-            <li>Three.js</li>
-            <li>Blender</li>
-            <li>Vite</li>
-            <li>Git</li>
+            <li><img class="skill-icon" src="/images/skills/terraform.svg" alt="" />Terraform</li>
+            <li><img class="skill-icon" src="/images/skills/opentofu.svg" alt="" />OpenTofu</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Containers &amp; Orchestration</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/kubernetes.svg" alt="" />Kubernetes</li>
+            <li><img class="skill-icon" src="/images/skills/docker.svg" alt="" />Docker</li>
+            <li><img class="skill-icon" src="/images/skills/knative.svg" alt="" />Knative</li>
+            <li><img class="skill-icon" src="/images/skills/keda.svg" alt="" />KEDA</li>
+          </ul>
+
+          <h2 class="modal-subtitle">CI/CD &amp; GitOps</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/githubactions.svg" alt="" />GitHub Actions</li>
+            <li><img class="skill-icon" src="/images/skills/gitlab.svg" alt="" />GitLab CI</li>
+            <li><img class="skill-icon" src="/images/skills/argocd.svg" alt="" />Argo CD</li>
+            <li><img class="skill-icon" src="/images/skills/argo.svg" alt="" />Argo Workflows</li>
+            <li><img class="skill-icon" src="/images/skills/argo.svg" alt="" />Argo Events</li>
+            <li><img class="skill-icon" src="/images/skills/argo.svg" alt="" />Argo Rollouts</li>
+            <li><img class="skill-icon" src="/images/skills/flux.svg" alt="" />Flux</li>
+            <li><img class="skill-icon" src="/images/skills/helm.svg" alt="" />Helm</li>
+            <li><img class="skill-icon" src="/images/skills/kustomize.png" alt="" />Kustomize</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Networking &amp; Service Mesh</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/cilium.svg" alt="" />Cilium</li>
+            <li><img class="skill-icon" src="/images/skills/istio.svg" alt="" />Istio</li>
+            <li><img class="skill-icon" src="/images/skills/kiali.svg" alt="" />Kiali</li>
+            <li><img class="skill-icon" src="/images/skills/gatewayapi.svg" alt="" />Gateway API</li>
+            <li><img class="skill-icon" src="/images/skills/certmanager.svg" alt="" />cert-manager</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Observability</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/prometheus.svg" alt="" />Prometheus</li>
+            <li><img class="skill-icon" src="/images/skills/victoriametrics.svg" alt="" />VictoriaMetrics</li>
+            <li><img class="skill-icon" src="/images/skills/grafana.svg" alt="" />Grafana</li>
+            <li><img class="skill-icon" src="/images/skills/openobserve.svg" alt="" />OpenObserve</li>
+            <li><img class="skill-icon" src="/images/skills/elasticsearch.svg" alt="" />Elasticsearch</li>
+            <li><img class="skill-icon" src="/images/skills/kibana.svg" alt="" />Kibana</li>
+            <li><img class="skill-icon" src="/images/skills/opentelemetry.svg" alt="" />OpenTelemetry Collector</li>
+            <li><img class="skill-icon" src="/images/skills/glitchtip.svg" alt="" />GlitchTip</li>
+            <li><img class="skill-icon" src="/images/skills/gatus.svg" alt="" />Gatus</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Security</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/kyverno.svg" alt="" />Kyverno</li>
+            <li><img class="skill-icon" src="/images/skills/neuvector.png" alt="" />NeuVector</li>
+            <li><img class="skill-icon" src="/images/skills/tetragon.png" alt="" />Tetragon</li>
+            <li><img class="skill-icon" src="/images/skills/coraza.svg" alt="" />Coraza WAF</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Secrets</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/openbao.svg" alt="" />OpenBao</li>
+            <li><img class="skill-icon" src="/images/skills/sealedsecrets.svg" alt="" />Sealed Secrets</li>
+            <li><img class="skill-icon" src="/images/skills/eso.svg" alt="" />External Secrets Operator</li>
+            <li><img class="skill-icon" src="/images/skills/reflector.png" alt="" />Reflector</li>
+          </ul>
+
+          <h2 class="modal-subtitle">Databases &amp; Messaging</h2>
+          <ul class="skill-tags">
+            <li><img class="skill-icon" src="/images/skills/postgresql.svg" alt="" />PostgreSQL</li>
+            <li><img class="skill-icon" src="/images/skills/mysql.svg" alt="" />MySQL</li>
+            <li><img class="skill-icon" src="/images/skills/bytebase.svg" alt="" />Bytebase</li>
+            <li><img class="skill-icon" src="/images/skills/nats.svg" alt="" />NATS</li>
           </ul>
         </div>
       </div>

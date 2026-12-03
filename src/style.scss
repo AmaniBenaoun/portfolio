@@ -3,28 +3,13 @@
   margin: 0;
   padding: 0;
 }
+// Page-wide basics. The base font size also sets the size of everything
+// measured in rem (the modal text, titles, tags…).
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
+  font: 18px/145% system-ui, 'Segoe UI', Roboto, sans-serif;
   letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  color: #6b6375;
+  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -248,13 +233,28 @@ $font-body: 'DM Sans', system-ui, sans-serif;
   list-style: none;
 
   li {
-    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 8px; // less padding on the left, where the logo sits
     border-radius: 999px;
     font-size: 0.95rem;
     color: $text;
     background: $accent-soft;
     border: 1px solid rgba($accent, 0.25);
   }
+}
+
+// Tool logo inside a skill tag (images in public/images/skills/).
+// A small white circle keeps dark and light logos readable on the lilac tag.
+.skill-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
 }
 
 // About Me modal: wider than the others (more text to read)

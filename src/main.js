@@ -4,7 +4,6 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import gsap from 'gsap';
-import './style.scss'
 
 /**  -------------------------- Scene setup -------------------------- */
 const canvas = document.querySelector('#experience-canvas');
@@ -445,6 +444,9 @@ const pointer = new THREE.Vector2(10, 10); // start off-screen
 let hoveredObject = null;
 
 window.addEventListener('pointermove', (event) => {
+  // Hover only follows a real mouse. A finger has no "leave" event, so a
+  // tapped object would stay enlarged (taps are handled in the click code).
+  if (event.pointerType !== 'mouse') return;
   pointer.x = (event.clientX / sizes.width) * 2 - 1;
   pointer.y = -(event.clientY / sizes.height) * 2 + 1;
 });
@@ -486,6 +488,13 @@ gsap.set('.modal', { xPercent: -50, yPercent: -50 });
 
 const showModal = (modal) => {
   isModalOpen = true;
+
+  // If a modal is still playing its close animation, stop it now. Otherwise
+  // its "hide when done" step would fire later and hide this new modal.
+  gsap.killTweensOf([overlay, ...document.querySelectorAll('.modal')]);
+  document.querySelectorAll('.modal').forEach((other) => {
+    if (other !== modal) other.style.display = 'none';
+  });
   controls.enabled = false; // stop the room from rotating behind the modal
 
   // Undo any hover effect that was playing
@@ -497,6 +506,13 @@ const showModal = (modal) => {
 
   modal.style.display = 'block';
   overlay.style.display = 'block';
+
+  // Always start at the top of the text. Otherwise the browser keeps the old
+  // scroll position (from the last time it was open, or from before a refresh).
+  modal.querySelectorAll('.modal-content').forEach((content) => {
+    content.scrollTop = 0;
+  });
+
   gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.5 });
   gsap.fromTo(
     modal,
@@ -537,22 +553,36 @@ window.addEventListener('keydown', (event) => {
 });
 
 // Open a modal when its object is clicked.
+// This listens for 'click' rather than 'pointerup' on purpose: after a tap,
+// phones send an extra click. With 'pointerup' the overlay would already be
+// open under the finger, catch that click and close the modal right away.
 const pointerDownAt = new THREE.Vector2();
+let pointerDownType = 'mouse'; // 'mouse', 'touch' or 'pen'
 canvas.addEventListener('pointerdown', (event) => {
   pointerDownAt.set(event.clientX, event.clientY);
+  pointerDownType = event.pointerType;
 });
-canvas.addEventListener('pointerup', (event) => {
+canvas.addEventListener('click', (event) => {
   if (isWelcomeOpen || isIntroPlaying || isModalOpen) return;
   const moved = pointerDownAt.distanceTo(new THREE.Vector2(event.clientX, event.clientY));
   if (moved > 5) return;
 
-  pointer.x = (event.clientX / sizes.width) * 2 - 1;
-  pointer.y = -(event.clientY / sizes.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
+  // Use a separate point for the click, so a tap doesn't move the hover pointer
+  const clickPoint = new THREE.Vector2(
+    (event.clientX / sizes.width) * 2 - 1,
+    -(event.clientY / sizes.height) * 2 + 1
+  );
+  raycaster.setFromCamera(clickPoint, camera);
   const hit = raycaster.intersectObjects(hitboxes)[0];
   if (!hit) return;
 
   const object = hit.object.userData.object;
+
+  // On touch screens there's no hover, so a tap plays the effect once instead.
+  if (pointerDownType !== 'mouse') {
+    playHoverAnimation(object, true);
+    gsap.delayedCall(0.4, () => playHoverAnimation(object, false));
+  }
 
   const linkName = Object.keys(clickLinks).find((name) => object.name.includes(name));
   if (linkName) {
@@ -689,10 +719,16 @@ const welcomeButton = document.querySelector('.welcome-button');
 let isWelcomeOpen = true;
 
 // Enable the button once everything has loaded
-loadingManager.onLoad = () => {
+const enableWelcomeButton = () => {
+  clearTimeout(loadingTimeout);
   welcomeButton.disabled = false;
   welcomeButton.textContent = 'Enter!';
 };
+loadingManager.onLoad = enableWelcomeButton;
+// Safety net: if a download hangs (very slow or stalled connection), let
+// visitors in anyway after a while instead of leaving them on "Loading…".
+const LOADING_TIMEOUT = 20; // seconds
+const loadingTimeout = setTimeout(enableWelcomeButton, LOADING_TIMEOUT * 1000);
 
 // Intro: after Enter! is clicked, the objects below play their hover
 // animation (grow or tilt) once, then settle back.
