@@ -5,6 +5,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import gsap from 'gsap';
 
+// Where the site lives: '/' on a custom domain, '/portfolio/' on
+// amanibenaoun.github.io/portfolio/. Vite sets it from the `base` option at
+// build time, so every file path below works in both places.
+const BASE = import.meta.env.BASE_URL;
+
 /**  -------------------------- Scene setup -------------------------- */
 const canvas = document.querySelector('#experience-canvas');
 const sizes = {
@@ -84,12 +89,12 @@ const loadingManager = new THREE.LoadingManager();
 const textureLoader = new THREE.TextureLoader(loadingManager);
 
 const dracoLoader = new DRACOLoader();
-dracoLoader.setDecoderPath('/draco/');
+dracoLoader.setDecoderPath(BASE + 'draco/');
 
 const loader = new GLTFLoader(loadingManager);
 loader.setDRACOLoader(dracoLoader);
 
-const roomTexture = textureLoader.load('/textures/ImageTextureSet.webp');
+const roomTexture = textureLoader.load(BASE + 'textures/ImageTextureSet.webp');
 roomTexture.flipY = false;
 roomTexture.colorSpace = THREE.SRGBColorSpace;
 roomTexture.minFilter = THREE.LinearFilter;
@@ -232,9 +237,9 @@ const playHoverAnimation = (object, isHovering) => {
 /**  -------------------------- Pictures in the photo frames -------------------------- */
 //a picture plane is laid on the front of each Photo_ frame.
 const framePictures = {
-  Photo_1: '/images/frame_1.jpg',
-  Photo_2: '/images/frame_2.jpg',
-  Photo_3: '/images/frame_3.jpg',
+  Photo_1: BASE + 'images/frame_1.jpg',
+  Photo_2: BASE + 'images/frame_2.jpg',
+  Photo_3: BASE + 'images/frame_3.jpg',
 };
 // How much of the frame's front the picture covers.
 const FRAME_PICTURE_SIZE = 0.8;
@@ -316,9 +321,9 @@ const CHAIR_SWING_SPEED = 0.5;
 const MONITOR_NAME = 'Plane004';
 
 const wallpaperImages = [
-  '/images/wallpaper_1.jpg',
-  '/images/wallpaper_2.jpg',
-  '/images/wallpaper_3.jpg',
+  BASE + 'images/wallpaper_1.jpg',
+  BASE + 'images/wallpaper_2.jpg',
+  BASE + 'images/wallpaper_3.jpg',
 ];
 const WALLPAPER_INTERVAL = 30;
 const WALLPAPER_FADE = 1;
@@ -399,7 +404,7 @@ const addWallpaper = (monitor) => {
   }, WALLPAPER_INTERVAL * 1000);
 };
 
-loader.load('/models/portfolio.glb', (glb) => {
+loader.load(BASE + 'models/portfolio.glb', (glb) => {
   glb.scene.updateMatrixWorld(true);
 
   glb.scene.traverse((child) => {
@@ -603,13 +608,13 @@ const catCaption = document.querySelector('.pet-cat-caption');
 const catBox = document.querySelector('.pet-cat');
 const catReplies = ['purrr…', 'more please!', 'mrrrp ♡', '*happy cat noises*', 'best human ever'];
 // Emoji pictures (Microsoft Fluent Emoji 3D) in public/images/emoji/
-const CAT_NORMAL = '/images/emoji/cat.png';
-const CAT_HAPPY = '/images/emoji/cat_happy.png';
+const CAT_NORMAL = BASE + 'images/emoji/cat.png';
+const CAT_HAPPY = BASE + 'images/emoji/cat_happy.png';
 const heartImages = [
-  '/images/emoji/heart_red.png',
-  '/images/emoji/heart_purple.png',
-  '/images/emoji/heart_two.png',
-  '/images/emoji/heart_sparkling.png',
+  BASE + 'images/emoji/heart_red.png',
+  BASE + 'images/emoji/heart_purple.png',
+  BASE + 'images/emoji/heart_two.png',
+  BASE + 'images/emoji/heart_sparkling.png',
 ];
 // Load the happy face and hearts early so they show instantly on the first pet
 [CAT_HAPPY, ...heartImages].forEach((src) => (new Image().src = src));
@@ -648,7 +653,7 @@ catButton.addEventListener('click', () => {
 const RAIN_VOLUME = 0.4;
 const RAIN_FADE_TIME = 1;
 
-const rainSound = new Audio('/audio/rain.mp3');
+const rainSound = new Audio(BASE + 'audio/rain.mp3');
 rainSound.loop = true;
 rainSound.volume = 0;
 
